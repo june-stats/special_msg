@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b16">
+<title>Our Little Universe ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--bg:#100b16;--panel:#1c1421;--pink:#ffabc6;--rose:#f27fa6;--cream:#fff4f0;--muted:#c5b4c2;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 15%,#57243d55,transparent 48%),radial-gradient(ellipse at 85% 80%,#30204c55,transparent 42%),#100b16}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:blink 3s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.12;transform:scale(.5)}}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f27fa6,#ffe0e9);z-index:20}
+nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(#100b16dd,transparent);backdrop-filter:blur(8px)}
+.brand{font:1.7rem 'Great Vibes',cursive;color:var(--pink)}nav a{color:#ead9e2;text-decoration:none;font-size:.75rem;letter-spacing:.1em;margin-left:20px}
+nav a:hover{color:var(--pink)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:100px 22px 65px;position:relative;overflow:hidden}
+.hero-inner{max-width:850px;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.kicker,.eyebrow{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.hero h1{font:600 clamp(3rem,8vw,6.5rem)/1.08 'Playfair Display',serif;margin:25px 0}
+.hero h1 em{font-weight:500;color:var(--pink)}
+.hero p{max-width:560px;margin:0 auto 34px;color:var(--muted);line-height:1.9}
+.primary{border:0;border-radius:999px;padding:16px 27px;background:linear-gradient(130deg,#ffd5e1,#f18aab);color:#281421;font-weight:700;cursor:pointer;box-shadow:0 10px 40px #f18aab35;transition:.25s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 50px #f18aab55}
+.scrollcue{position:absolute;bottom:22px;color:#a895a5;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
+.floating-heart{position:absolute;color:#ffabc633;font-size:2rem;animation:float 7s ease-in-out infinite}
+.f1{left:12%;top:28%}.f2{right:13%;top:65%;animation-delay:2s}.f3{right:20%;top:20%;animation-delay:4s}
+@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
+main{display:none}main.open{display:block;animation:rise .9s ease both}
+section{padding:105px 22px;scroll-margin-top:60px}.wrap{width:min(100%,980px);margin:auto}
+.section-head{text-align:center;margin-bottom:48px}.section-head h2{font:500 clamp(2.3rem,5vw,4rem)/1.15 'Playfair Display',serif;margin:12px 0}
+.section-head p{color:var(--muted);line-height:1.8;max-width:620px;margin:auto}
+.letter{max-width:740px;margin:auto;padding:clamp(28px,6vw,58px);border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);box-shadow:0 25px 80px #0004}
+.letter p{color:#e9dce4;line-height:2;font-size:1rem}.script{font:2rem 'Great Vibes',cursive;color:var(--pink)!important}
+.timeline{position:relative;max-width:760px;margin:auto}.timeline:before{content:"";position:absolute;left:19px;top:5px;bottom:5px;width:1px;background:linear-gradient(var(--pink),#ffffff12)}
+.moment{position:relative;padding:0 0 35px 60px}.moment:before{content:"";position:absolute;left:13px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--pink);box-shadow:0 0 18px #ffabc688}
+.moment .date{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}.moment h3{font:1.65rem 'Playfair Display',serif;margin:8px 0}.moment p{color:var(--muted);line-height:1.7;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.photo{aspect-ratio:4/5;border:1px dashed #ffabc666;border-radius:17px;background:linear-gradient(145deg,#573047,#211727);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;overflow:hidden;position:relative}
+.photo:nth-child(2){background:linear-gradient(145deg,#34445a,#211727)}.photo:nth-child(3){background:linear-gradient(145deg,#74503f,#211727)}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;display:none}.photo.has-image img{display:block}.photo .placeholder{z-index:1;text-shadow:0 2px 10px #0008}.photo.has-image .placeholder{display:none}
+.photo .symbol{font-size:2rem}.photo strong{display:block;font:1.25rem 'Playfair Display',serif;margin:10px 0 5px}.photo small{color:#ead8e2;font-size:.72rem}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:3}
+.photo-tip{text-align:center;color:#a895a5;font-size:.75rem;margin-top:18px}
+.surprise-wrap{text-align:center;max-width:700px;margin:auto}.envelope{margin:25px auto 0;width:min(100%,450px);padding:35px 28px;border-radius:20px;border:1px solid #ffabc655;background:linear-gradient(145deg,#3a2034,#1b1422);cursor:pointer;transition:.3s}
+.envelope:hover{transform:translateY(-4px)}.envelope .big{font-size:2.7rem}.envelope h3{font:1.7rem 'Playfair Display',serif}.envelope p{color:var(--muted);line-height:1.7}
+.secret{display:none;text-align:left;margin:25px auto 0;max-width:600px;padding:28px;border-radius:18px;background:#ffffff0a;border:1px solid var(--line);line-height:1.9;color:#eadce5}.secret.show{display:block;animation:rise .7s ease both}
+.final{text-align:center;padding-bottom:125px}.heart{font-size:3rem;color:var(--pink);animation:heartbeat 1.5s infinite}@keyframes heartbeat{50%{transform:scale(1.2)}}
+.final h2{font:500 clamp(2.5rem,6vw,4.5rem) 'Playfair Display',serif}.final p{color:var(--muted);line-height:1.8}
+footer{text-align:center;padding:25px;color:#978596;border-top:1px solid #ffffff12;font-size:.72rem}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+.photo {
+  cursor: zoom-in;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.photo:hover img {
+  transform: scale(1.06);
+}
+
+.photo-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.94);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.photo-viewer.active {
+  display: flex;
+}
+
+.photo-viewer img {
+  max-width: 90%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(255, 150, 180, 0.15);
+}
+
+.photo-viewer p {
+  color: white;
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+.photo-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+@media(max-width:700px){nav{padding:15px 20px}nav .links{display:none}.gallery{grid-template-columns:1fr 1fr}.photo:last-child{grid-column:span 2;aspect-ratio:16/9}section{padding:78px 20px}.hero h1{font-size:clamp(2.8rem,13vw,4.5rem)}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="progress" id="progress"></div>
+<nav><div class="brand">Our little universe</div><div class="links"><a href="#letter">OUR STORY</a><a href="#memories">MEMORIES</a><a href="#surprise">SURPRISE</a></div></nav>
+<header class="hero" id="welcome">
+ <span class="floating-heart f1">♡</span><span class="floating-heart f2">✧</span><span class="floating-heart f3">♡</span>
+ <div class="hero-inner">
+  <div class="kicker">A special presentation, dedicated to one person</div>
+  <h1>Ladies and gentlemen…<br><em>are you ready</em><br>to see what's inside?</h1>
+  <p>Behind this little door is a story made of two people, countless tiny moments, silly smiles, and memories that deserve their own little place in the universe.</p>
+  <button class="primary" id="begin">Let the story begin&nbsp; ♡</button>
+ </div>
+ <div class="scrollcue">Something special is waiting ↓</div>
+</header>
+<main id="story">
+<section id="letter"><div class="wrap reveal">
+ <div class="section-head"><div class="eyebrow">Chapter one · A note for you</div><h2>To my favourite person.</h2><p>A little message from my heart to yours.</p></div>
+ <article class="letter">
+  <p class="script">Hey, beautiful…</p>
+  <p>I wanted to make something that was just ours. A tiny corner of the internet where our memories could live, where you could come whenever you wanted to smile, remember a moment, or simply feel a little closer to me.</p>
+  <p>Maybe this page cannot hold every laugh, every conversation, every random moment, or every feeling. But it can remind us that even the smallest moments become special when they are shared with the right person.</p>
+  <p>Thank you for being part of my story. I hope when you look through this, you see what I see: something worth remembering, something worth protecting, and something with so many chapters still unwritten.</p>
+  <p class="script">With all my love, ♡</p>
+ </article>
+</div></section>
+<section id="memories">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">Chapter two · The scrapbook</div>
+      <h2>Little moments, forever memories.</h2>
+      <p>Every picture has a story. Every story has a place in my heart.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="photos/where-it-began.jpg" alt="Our first memory">
+        <div class="placeholder">
+          <div class="symbol">✧</div>
+          <strong>Where it began</strong>
+        </div>
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="photos/favourite-day.jpg" alt="my fvr8 day is when you smile means Everyday">
+        <div class="placeholder">
+          <div class="symbol">♡</div>
+          <strong>my fvr8 day is when you smile means Everyday</strong>
+        </div>
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="photos/silly-moments.jpg" alt="A silly moment">
+        <div class="placeholder">
+          <div class="symbol">☾</div>
+          <strong>Our silly moments</strong>
+        </div>
+      </div>
+    </div>
+
+    <p class="photo-tip">
+      A little collection of moments I never want to forget. 
+      Tap any picture to see it closer. ❤️
+    </p>
+  </div>
+</section>
+
+<!-- Full-screen photo viewer -->
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto()">
+  <button class="photo-close" aria-label="Close">&times;</button>
+  <img id="expandedPhoto" src="" alt="Memory enlarged">
+  <p id="photoCaption"></p>
+</div>
+
+<script>
+  function openPhoto(element) {
+    const img = element.querySelector("img");
+
+    if (!img || !img.complete || !img.naturalWidth) return;
+
+    document.getElementById("expandedPhoto").src = img.src;
+    document.getElementById("photoCaption").textContent = img.alt;
+    document.getElementById("photoViewer").classList.add("active");
+  }
+
+  function closePhoto() {
+    document.getElementById("photoViewer").classList.remove("active");
+  }
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closePhoto();
+  });
+</script>
+<section><div class="wrap reveal">
+ <div class="section-head"><div class="eyebrow">Chapter three · Our timeline</div><h2>Little pieces of forever.</h2><p>Replace these with the dates and moments that mean the most to both of you.</p></div>
+ <div class="timeline">
+  <article class="moment"><div class="date">The day it all started ·</div><h3>Our beginning</h3><p>Pehli baar dekhne par hi tum pr fida hogya tha m bas firs jabse tum khyaalo se dur nhi gyi ho meri budhuuu... Jabse dekha tumhe jabhi se tum mujhe apni lgi ho mere dil ke sbse kareeb meri sunflower. My cutest budhuuu</p></article>
+  <article class="moment"><div class="date">A day to remember ·</div><h3>Everyday is a day to remember</h3>Wese to har din tumhare saath yaadgaar h har pal har lmha yaad h but the most beautiful thing ever is jab tumne mujhse kha tha ki you love me too , bas whi din yaad h wo din tha <h1>21 November 2025</h1> most beautiful day Ever,  Photo ke lie maaf krna , but this is first and last time sorry again</p></article>
+  <article class="moment"><div class="date">A little thing ·</div><h3>Only we understand</h3><p>Tumhara nickname junu , mein kiska bcha hu , mein sbse jyaa kisse pyaar krta hu, humare goals , or mein hmesha tumhara hu or tumhare saath hu budhuuuuu cupcake</p></article>
+ </div>
+</div></section>
+<section id="surprise"><div class="wrap reveal surprise-wrap">
+ <div class="eyebrow">A little surprise · Just for you</div><h2 style="font:500 clamp(2.3rem,5vw,4rem) 'Playfair Display',serif">There's one more thing…</h2>
+ <p style="color:var(--muted);line-height:1.8">Some things are too special to put on the first page. Tap below when you're ready.</p>
+ <button class="envelope" id="surpriseBtn"><div class="big">💌</div><h3>A letter, just for you</h3><p>Tap to open your little surprise</p></button>
+ <div class="secret" id="secret">Meri JUNU tum bhot achi ho bhot jyaada sbse pyaarii , Mere lie sbse jyada khaas ho tum bas isko hmesha pass rkhna or hmesha apne pass hi smjhna mujhe sote time imagine krna ki mein tumhare bagal m hi so rha hu ek dum chipat kr kisi chote se bche ki trh , gle se lag ke ,tumpe pyaar aata rhega hmesha , kbhi bhi koi bhi dikkat ho koi bhi need ho hmesha available rhunga m meri junu ke lie sbse khaas person or meri first priority tum hi rhogi hmesh hmesh hmesha meri budhuuuuuuu, ande at the last LOVE YOU ALWAYS tumhaara tha tumhara hu or tumhara hi rhunga m pagal si budhu si junu si bubuuu<br><br><span style="font:1.8rem 'Great Vibes',cursive;color:#ffabc6">Yours, always ♡</span></div>
+</div></section>
+<section class="final"><div class="wrap reveal"><div class="heart">♥</div><div class="eyebrow">Not the end</div><h2>To be continued…</h2><p>The best part of our story is that we still get to write it.<br>Here's to more laughs, more adventures, and more memories together.</p><p style="font:2rem 'Great Vibes',cursive;color:var(--pink)">You, me, and a thousand tomorrows. ♡</p></div></section>
+</main>
+<footer>Made with love, for someone extraordinary. ♡</footer>
+<script>
+const starLayer=document.getElementById('stars');
+for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';starLayer.appendChild(s)}
+document.getElementById('begin').addEventListener('click',()=>{document.getElementById('story').classList.add('open');document.getElementById('begin').textContent='Our story has begun ♡';document.getElementById('begin').disabled=true;setTimeout(()=>document.getElementById('letter').scrollIntoView({behavior:'smooth'}),150)});
+document.getElementById('surpriseBtn').addEventListener('click',()=>{const secret=document.getElementById('secret');secret.classList.toggle('show');document.getElementById('surpriseBtn').querySelector('p').textContent=secret.classList.contains('show')?'Your little letter is open ♡':'Tap to open your little surprise'});
+document.querySelectorAll('.photo input').forEach(input=>input.addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const img=e.target.parentElement.querySelector('img');img.src=URL.createObjectURL(file);e.target.parentElement.classList.add('has-image')}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'});
+</script>
+</body></html>
